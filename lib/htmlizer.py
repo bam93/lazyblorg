@@ -568,6 +568,8 @@ class Htmlizer(object):
             self.blog_data.append(entry)
             logging.info('----> Generating tag page for: ' + tag)
             htmlfilename, orgfilename, htmlcontent = self._generate_page(config.TAGS, entry)
+            # there is no org file for it (see below), so drop the link to source.org.txt that would be a 404
+            htmlcontent = re.sub(r'\s*<div class="common-orgsource">.*?</div>', '', htmlcontent)
             self.write_content_to_file(htmlfilename, htmlcontent)
             # omit writing org file since there is no user-generated org-mode file for it
             count += 1
